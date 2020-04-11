@@ -121,3 +121,26 @@ Contains constants which we can changed later without updating the app.
 
 [Default values](https://github.com/covid19cz/erouska-android/blob/develop/app/src/main/res/xml/remote_config_defaults.xml)
 
+# Processes
+## Device Registration
+
+1. App asks the user to enter the phone number.
+2. App sends the phone number to [Firebase Authentication](https://firebase.google.com/docs/auth).
+3. Firebase sends back SMS with verification code
+4. User verifies the device registration by entering the verification code from the SMS into the app (This is done automatically on most devices.)
+5. After a successful authorization, the app finishes the registration by calling the `registerBuids` function.
+
+## Integration with Smart Quarantine (Chytrá karanténa)
+
+1. An epidemiologist asks the user for the permission to use the data from eRouška and asks to upload the data.
+2. User gives permission by tapping "Upload data" in the eRouška. CSVs can be uploaded only once per 15 minutes. The file is saved in Firebase Storage in the collection `proximity`.
+3. Every 30 minutes Keboola creates a _phones.csv_ file with phone numbers in a dedicated AWS S3 bucket.
+4. Epidemiologist uses a web GUI to see a data for a particular phone number:
+   1. Web app fetches a FUID related to the phone number.
+   2. A blob is loaded for the particular FUID from the Firebase Storage.
+   3. After the raw data is analysed, the TUIDs of people the person met are loaded from the blob, with:
+		- their respective phone numbers from the collection `users`
+		- a flag representing whether the person met was in close contact or not
+		- their respective device names
+   4. Epidemiologist contacts the possibly newly infected.
+
