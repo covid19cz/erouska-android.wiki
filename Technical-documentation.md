@@ -19,7 +19,6 @@ Firestore is not readable or writable to user, only Functions.
 *   Key: FUID
 
 Attributes:
-*   **phoneNumber** (international format)
 *   createdAt (timestamp of creation)
 *   registrationCount (number of BUIDs)
 
