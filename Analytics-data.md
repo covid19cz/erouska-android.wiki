@@ -4,7 +4,8 @@ Collected data:
 * tapping on Resume button
 * tapping on Pause button
 * tapping Share application button
-* opening tabs (Home, News, Help, Contacts)
+* tapping tabs (Home, News, Help, Contacts)
+* tapping on Current measures in News screen
 * exposure checks tracking
 ** how long it takes to download data
 ** how often the checks take place
